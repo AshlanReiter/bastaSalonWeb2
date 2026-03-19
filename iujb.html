@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salon G14</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--bg:#f3f4f6;--card:#ffffff;--text:#111827;--primary:#6366f1;--accent:#f59e0b;}
+body.dark{--bg:#0f172a;--card:#1e293b;--text:#e5e7eb;--primary:#818cf8;--accent:#fbbf24;}
+body{margin:0;font-family:Poppins,sans-serif;background:var(--bg);color:var(--text);transition:0.4s;}
+nav{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:var(--card);position:sticky;top:0;z-index:1000;animation:slideDown 0.6s ease;}
+@keyframes slideDown{from{transform:translateY(-60px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.nav-links button{margin:0 5px;border:none;background:none;cursor:pointer;color:var(--text);transition:0.3s;position:relative;}
+.nav-links button:hover{color:var(--primary);transform:translateY(-2px);} 
+.nav-links button::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--primary);transition:0.3s;}
+.nav-links button:hover::after{width:100%;}
+.icon-btn{border:none;background:var(--accent);color:#fff;padding:8px;border-radius:6px;cursor:pointer;margin-left:5px;transition:0.3s;}
+.icon-btn:hover{transform:rotate(15deg) scale(1.1);} 
+section{display:none;padding:25px;}section.active{display:block;animation:fadeIn 0.6s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.hero{text-align:center;padding:70px;background:linear-gradient(135deg,var(--primary),#4f46e5);color:#fff;border-radius:12px;animation:zoomIn 0.7s ease;}
+@keyframes zoomIn{from{transform:scale(0.9);opacity:0;}to{transform:scale(1);opacity:1;}}
+.hero button{margin:10px;padding:14px 22px;font-size:16px;border:none;border-radius:10px;cursor:pointer;transition:0.3s;box-shadow:0 5px 15px rgba(0,0,0,0.2);} 
+.hero button.primary{background:#fff;color:#4f46e5;font-weight:600;} 
+.hero button.secondary{background:var(--accent);color:#fff;} 
+.hero button:hover{transform:scale(1.15) translateY(-4px);box-shadow:0 10px 25px rgba(0,0,0,0.3);} 
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px;}
+.card{background:var(--card);padding:15px;border-radius:10px;box-shadow:0 5px 15px rgba(0,0,0,0.08);transition:0.3s;animation:fadeUp 0.6s ease;}
+.card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 12px 25px rgba(0,0,0,0.15);} 
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+img{width:100%;border-radius:8px;height:180px;object-fit:cover;}
+input,select,textarea{width:100%;margin:5px 0;padding:8px;border-radius:6px;border:1px solid #ccc;transition:0.3s;} 
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 5px rgba(99,102,241,0.4);} 
+button{cursor:pointer;padding:8px 12px;border:none;border-radius:6px;background:var(--primary);color:#fff;transition:0.3s;} 
+button:hover{transform:scale(1.08) translateY(-2px);} 
+#cartModal{position:fixed;right:0;top:0;width:340px;height:100%;background:var(--card);padding:15px;display:none;box-shadow:-5px 0 15px rgba(0,0,0,0.2);overflow:auto;animation:slideCart 0.4s ease;} 
+@keyframes slideCart{from{transform:translateX(100%);}to{transform:translateX(0);} }
+.cart-item{display:flex;justify-content:space-between;align-items:center;margin:5px 0;gap:8px;} 
+.success-msg{color:green;margin-top:10px;font-weight:500;}
+/* Checkout overlay */
+#checkoutOverlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);display:none;align-items:center;justify-content:center;}
+.checkout-box{width:420px;max-width:95%;background:var(--card);border-radius:12px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,0.3);animation:zoomIn 0.3s ease;}
+.checkout-list{max-height:180px;overflow:auto;margin:10px 0;border:1px solid #eee;border-radius:8px;padding:8px;}
+.row{display:flex;justify-content:space-between;margin:4px 0;}
+</style>
+</head>
+<body>
+<nav>
+<div><strong>Salon G14</strong></div>
+<div class="nav-links">
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('book')">Book</button>
+<button onclick="showPage('walkin')">Walk In</button>
+<button onclick="showPage('stylists')">Hairstylists</button>
+<button onclick="showPage('products')">Products</button>
+<button onclick="showPage('contact')">Contact</button>
+<button onclick="showPage('about')">About</button>
+</div>
+<div>
+<button class="icon-btn" onclick="toggleCart()"><i class="fa fa-shopping-cart"></i></button>
+<button class="icon-btn" onclick="toggleMode()"><i id="modeIcon" class="fa fa-moon"></i></button>
+</div>
+</nav>
+
+<section id="home" class="active">
+<div class="hero">
+<h1>Welcome to Salon G14</h1>
+<p>Professional grooming services for you</p>
+<button class="primary" onclick="showPage('book')">Book Now</button>
+<button class="secondary">Call Us</button>
+</div>
+<h2 style="margin-top:30px;">Our Services</h2>
+<div class="grid">
+<div class="card"><h3>Haircut</h3><p>Stylish cuts for all hair types.</p></div>
+<div class="card"><h3>Manicure</h3><p>Clean and polished nails.</p></div>
+<div class="card"><h3>Pedicure</h3><p>Foot care and relaxation.</p></div>
+</div>
+</section>
+
+<section id="book">
+<div class="card">
+<h3>Book Appointment</h3>
+<input id="bname" placeholder="Name">
+<input id="bcontact" placeholder="Contact">
+<select id="bservice">
+<option>Haircut</option>
+<option>Manicure</option>
+<option>Pedicure</option>
+</select>
+<input type="date" id="bdate">
+<input type="time" id="btime">
+<label>Mode of Payment</label>
+<select id="bpayment">
+<option>Cash</option>
+<option>GCash</option>
+<option>Card</option>
+</select>
+<button onclick="confirmBooking()">Confirm Booking</button>
+<p id="bookMsg" class="success-msg"></p>
+</div>
+</section>
+
+<section id="walkin">
+<div class="card">
+<h3>Walk In</h3>
+<input id="wname" placeholder="Name">
+<input id="wcontact" placeholder="Contact">
+<select id="wservice">
+<option>Haircut</option>
+<option>Manicure</option>
+<option>Pedicure</option>
+</select>
+<textarea id="wmsg" placeholder="Message"></textarea>
+<button onclick="getQueue()">Get Queue</button>
+<p id="queueMsg" class="success-msg"></p>
+</div>
+</section>
+
+<section id="stylists">
+<div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e"><h3>Maria</h3><p>Hair Specialist</p><p>Expert in modern cuts and styling. Friendly and precise.</p></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d"><h3>John</h3><p>Stylist</p><p>Focused on classic and clean looks with attention to detail.</p></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2"><h3>Anna</h3><p>Expert</p><p>Specializes in full grooming services and premium care.</p></div>
+</div>
+</section>
+
+<section id="products">
+<div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1585232351009-aa87416fca90"><h3>Shampoo</h3><p>₱250</p><button onclick="addToCart('Shampoo',250)">Add to Cart</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348"><h3>Hair Wax</h3><p>₱180</p><button onclick="addToCart('Wax',180)">Add to Cart</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd"><h3>Conditioner</h3><p>₱200</p><button onclick="addToCart('Conditioner',200)">Add to Cart</button></div>
+</div>
+</section>
+
+<section id="contact">
+<div class="card">
+<h3>Contact Us</h3>
+<p>Phone: 0912 345 6789</p>
+<p>Email: salon@email.com</p>
+<p>Facebook: facebook.com/salong14</p>
+<p>Location: Wawa, Rizal</p>
+</div>
+</section>
+
+<section id="about">
+<div class="card">
+<h3>About</h3>
+<p>Salon G14 provides quality grooming services with skilled professionals.</p>
+</div>
+</section>
+
+<!-- CART -->
+<div id="cartModal">
+<h3>Cart</h3>
+<div id="cartItems"></div>
+<p id="total"></p>
+<button onclick="openCheckout()">Checkout</button>
+<button onclick="toggleCart()">Close</button>
+</div>
+
+<!-- CHECKOUT OVERLAY -->
+<div id="checkoutOverlay">
+  <div class="checkout-box">
+    <h3>Checkout</h3>
+    <div id="selectedItems" class="checkout-list"></div>
+    <div class="row"><strong id="checkoutTotal"></strong></div>
+    <label>Mode of Payment</label>
+    <select id="cpayment">
+      <option>Cash</option>
+      <option>GCash</option>
+      <option>Card</option>
+    </select>
+    <input id="voucher" placeholder="Voucher Code">
+    <div class="row" style="margin-top:10px;gap:8px;">
+      <button onclick="confirmCheckout()">Confirm</button>
+      <button onclick="closeCheckout()">Cancel</button>
+    </div>
+    <p id="checkoutMsg" class="success-msg"></p>
+  </div>
+</div>
+
+<script>
+function showPage(id){document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function toggleMode(){document.body.classList.toggle('dark');let i=document.getElementById('modeIcon');i.classList.toggle('fa-moon');i.classList.toggle('fa-sun');}
+
+// Booking
+function confirmBooking(){
+  let name=document.getElementById('bname').value;
+  if(!name){alert('Enter name');return;}
+  document.getElementById('bookMsg').innerText='Booking successful!';
+}
+
+// Walk-in
+function getQueue(){
+  let num=Math.floor(Math.random()*50)+1;
+  document.getElementById('queueMsg').innerText='Queue #'+num+' | Est wait '+(num*2)+' mins';
+}
+
+// Cart
+let cart=[];
+function addToCart(n,p){cart.push({n,p,checked:false});renderCart();}
+function renderCart(){
+  let c=document.getElementById('cartItems');
+  c.innerHTML='';
+  let t=0;
+  cart.forEach((i,idx)=>{
+    if(i.checked) t+=i.p;
+    let d=document.createElement('div');
+    d.className='cart-item';
+    d.innerHTML=`<input type="checkbox" ${i.checked?'checked':''} onchange="toggleItem(${idx})"> <span>${i.n} - ₱${i.p}</span>`;
+    c.appendChild(d);
+  });
+  document.getElementById('total').innerText='Selected Total: ₱'+t;
+}
+function toggleItem(i){cart[i].checked=!cart[i].checked;renderCart();}
+function toggleCart(){let m=document.getElementById('cartModal');m.style.display=m.style.display==='block'?'none':'block';}
+
+// Checkout flow (overlay)
+function openCheckout(){
+  let selected=cart.filter(i=>i.checked);
+  if(selected.length===0){alert('Select items first');return;}
+  let list=document.getElementById('selectedItems');
+  list.innerHTML='';
+  let total=0;
+  selected.forEach(i=>{
+    total+=i.p;
+    let row=document.createElement('div');
+    row.className='row';
+    row.innerHTML=`<span>${i.n}</span><span>₱${i.p}</span>`;
+    list.appendChild(row);
+  });
+  document.getElementById('checkoutTotal').innerText='Total: ₱'+total;
+  document.getElementById('checkoutMsg').innerText='';
+  document.getElementById('checkoutOverlay').style.display='flex';
+}
+function closeCheckout(){document.getElementById('checkoutOverlay').style.display='none';}
+function confirmCheckout(){
+  document.getElementById('checkoutMsg').innerText='Order confirmed successfully!';
+  // clear selected items
+  cart=cart.filter(i=>!i.checked);
+  renderCart();
+}
+</script>
+
+</body>
+</html>
